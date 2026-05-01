@@ -4,11 +4,24 @@
 package org.example;
 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
-
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        Squirrel s1 = new Squirrel("squirrel 1");
+        Node nodeOne = new Node(s1);
+
+        Squirrel s2 = new Squirrel("Squirrel two");
+        Node nodeTwo = new Node(s2);
+
+        Squirrel s3 = new Squirrel("Lord squirrel three The leader of the free squire world");
+        Node nodeThree = new Node(s3);
+
+        nodeOne.set_left(nodeTwo);
+        nodeOne.set_right(nodeThree);
+
+        Node L = nodeOne.left();
+        Node R = nodeOne.right();
+
+        System.out.println("Root name: " + nodeOne.data.getName());
+        System.out.println("Left: " + L.data.getName());
+        System.out.println("Right: " + R.data.getName());
     }
 }

@@ -3,12 +3,29 @@
  */
 package org.example;
 
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+public class AppTest {
+    public static void main(String[] args) {
+        Node root = new Node(new Squirrel("Root"));
+        Node l = new Node(new Squirrel("Left"));
+        Node r = new Node(new Squirrel("Right"));
 
-class AppTest {
-    @Test void appHasAGreeting() {
-        App classUnderTest = new App();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+        root.set_left(l);
+        root.set_right(r);
+
+        if (root.left() != l) {
+            System.out.println("Error on left");
+        }
+
+        if (root.right() != r) {
+            System.out.println("Error on right");
+        }
+
+        if (root.data.getName().equals("Root") && l.data.getName().equals("Left")) {
+            System.out.println("All basic checks passed");
+        }
+
+        if (l.left == null) {
+            System.out.println("Leaf check passed");
+        }
     }
 }
